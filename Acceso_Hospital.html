@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ingreso_Registro</title>
+
+    <link rel="stylesheet" href="ejercicio1.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="ejercicio1.js" defer></script>
+</head>
+
+<body>
+
+<div class="caja" id="Acceso">
+    <center>
+        <h1 class="titulo">Inicio de Sesión</h1>
+
+        <img id="fotoUsuario"
+             style="display:none; width:120px; height:120px; border-radius:50%; object-fit:cover; margin-bottom:15px;">
+
+        <h2>Usuario</h2>
+
+        <select id="Usuario">
+            <option value="">Seleccione su usuario</option>
+            <option value="Gabriel Osorio">Gabriel Osorio</option>
+            <option value="Gissel Hernandez">Gissel Hernandez</option>
+            <option value="Daniela Espinoza">Daniela Espinoza</option>
+            <option value="Norvin goat">Norvin goat</option>
+            <option value="Jaciel Rivas">Jaciel Rivas</option>
+            <option value="Johan churro">Johan churro</option>
+        </select>
+
+        <h3>Contraseña</h3>
+        <input type="password" id="contraseña" placeholder="Ingrese contraseña" required>
+
+        <br><br>
+
+        <button onclick="Datos()">INGRESAR</button>
+        <button class="BOTONRESET" onclick="Actualizar()">ACTUALIZAR</button>
+        <button class="BOTONRESET" onclick="Reset()">VOLVER A INTENTARLO</button>
+
+        <button type="button" class="BOTONRESET" onclick="Guardar()">GUARDAR</button>
+
+        <div id="menu" style="display:none; margin-top:20px;">
+            <h3>Formulario Hospital</h3>
+
+            <button class="botones" onclick="ejercicio1()">Formulario Hospital</button>
+<button class="botones" onclick="inicio()">volver a Acceso</button>
+            <!-- Comentado correctamente
+            <button class="botones" onclick="ejercicio2()">Ejercicio 2</button>
+            <button class="botones" onclick="ejercicio3()">Ejercicio 3</button>
+            <button class="botones" onclick="ejercicio4()">Ejercicio 4</button>
+            -->
+        </div>
+
+    </center>
+</div>
+
+</body>
+</html>

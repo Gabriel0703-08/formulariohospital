@@ -1,0 +1,158 @@
+
+@keyframes aparecer {
+    0%{
+        opacity: 0;
+        transform: translateY(40px);
+    }
+    100%{
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes latido {
+    0% { transform: scale(1); }
+    80% { transform: scale(1.07); }
+    100% { transform: scale(1); }
+}
+
+
+
+
+
+
+body{
+    background: linear-gradient(135deg, rgb(134, 198, 223), rgb(135, 120, 120));
+    height: 120vh;
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+   font-family: Arial, Helvetica, sans-serif;
+
+}
+
+h1{
+color: white;
+text-shadow: 0 0 10px white;
+font-size: 50px;
+}
+
+
+h2{
+  color: rgb(255, 255, 255);
+text-shadow: 0 0 10px white;  
+}
+
+
+
+h3{
+    color: white;
+    text-shadow: 0 0 10px white;
+
+}
+
+
+
+
+select{
+    border-radius: 10px;
+    height: 30px;
+    width: 250px;
+    text-align: center;
+}
+
+
+
+
+input{
+    border-radius: 10px;
+    height: 25px;
+    width: 250px;
+    text-align: center;
+
+}
+
+input:hover{
+    background: linear-gradient(135deg,rgb(56, 182, 232),white);
+    animation: inputGlow 0.5s alternate infinite;
+}
+
+button{
+border-radius: 20px;
+height: 30px;
+animation: inputGlow 0.7s alternate infinite;
+color: white;
+background-color: #64b1d7;
+animation:latido 3s ease-out  forwards;
+box-shadow: 0 0 15px black;
+}
+
+
+
+
+
+button:hover{
+ background: linear-gradient(135deg,rgb(32, 31, 31),white);
+    
+border-radius: 20px;
+box-shadow: 0 0 25px #f1f2f3;
+
+      
+}
+
+
+
+
+
+.caja{
+    width: 650px;            
+    margin:auto;         
+    padding: 30px;             
+    border-radius: 20px;      
+    box-shadow: 0 0 40px rgb(49, 50, 50); 
+    background: linear-gradient(135deg,rgb(135, 252, 252),rgb(52, 49, 49),rgb(133, 218, 247));
+    text-align: center; 
+height: 700px;
+animation: aparecer 3s ease-out forwards;
+
+}
+
+Usuario{
+height: 10px;
+
+}
+
+
+
+ .botones:hover{
+background: linear-gradient( 135deg,#64b1d7,rgb(234, 228, 228));
+box-shadow: 0 0 25px #ffffff;
+ animation: latido 0.9s ease-in-out;
+ }
+
+.botones{
+
+margin: 8px;
+}
+
+.BOTONRESET{
+    margin: 2px;
+margin-bottom: 10px;
+border-radius: 20px;
+height: 30px;
+
+
+}
+
+.Actualizar{
+margin: 10px;
+border-radius: 20px;
+height: 30px;
+
+
+
+
+
+}

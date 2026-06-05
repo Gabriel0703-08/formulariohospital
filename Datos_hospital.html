@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Datos Hospital</title>
+
+    <link rel="stylesheet" href="Datos_hospital.css">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="../datos_agregados.js"></script>
+</head>
+
+<body>
+
+<div class="caja">
+<h1>Versión nueva del formulario</h1>
+<h1>==Datos De Ciudadano Donadores de Sangre==</h1>
+<h2>==Hospital Básico Gabriela Alvarado==</h2>
+<h3>Año 2025</h3>
+
+<form id="form" action="conexion.php" method="POST" enctype="multipart/form-data">
+
+    <label for="ide">Identidad:</label>
+    <input type="text" id="ide" name="ide" placeholder="Ingrese su identidad" required>
+
+    <label for="nombre">Nombre completo:</label>
+    <input type="text" id="nombre" name="nombre" placeholder="Ingrese su nombre completo" required>
+
+    <label for="edad">Ingrese su edad:</label>
+    <input type="number" id="edad" name="edad" placeholder="Ingrese edad" required>
+
+    <label for="genero">Género:</label>
+    <select id="genero" name="genero" required>
+        <option value="">Seleccione una opción</option>
+        <option value="M">Masculino</option>
+        <option value="F">Femenino</option>
+    </select>
+
+    <label for="fecha">Fecha de nacimiento:</label>
+    <input type="date" id="fecha" name="fecha" required>
+
+    <label for="email">Correo electrónico:</label>
+    <input type="email" id="email" name="email" placeholder="Correo electrónico" required>
+
+    <label for="pais">País:</label>
+    <select id="pais" name="pais" required>
+        <option value="">Seleccione una opción</option>
+        <option value="Honduras">Honduras</option>
+        <option value="El Salvador">El Salvador</option>
+        <option value="Nicaragua">Nicaragua</option>
+        <option value="Costa Rica">Costa Rica</option>
+    </select>
+
+    <label for="telefono">Número telefónico:</label>
+    <input type="number" id="telefono" name="telefono" placeholder="Número telefónico" required>
+
+    <legend>Zona de procedencia</legend>
+    <div class="procedencia">
+        <label><input type="radio" name="zona" value="Urbana" required> Urbana</label>
+        <label><input type="radio" name="zona" value="Rural" required> Rural</label>
+        <label><input type="radio" name="zona" value="Semi-urbana" required> Semi-urbana</label>
+        <label><input type="radio" name="zona" value="Semi-rural" required> Semi-rural</label>
+    </div>
+
+    <legend>Tipo de sangre</legend>
+    <label><input type="radio" name="sangre" value="A+" required> A+</label>
+    <label><input type="radio" name="sangre" value="A-"> A-</label>
+    <label><input type="radio" name="sangre" value="B+"> B+</label>
+    <label><input type="radio" name="sangre" value="B-"> B-</label>
+    <label><input type="radio" name="sangre" value="AB+"> AB+</label>
+    <label><input type="radio" name="sangre" value="AB-"> AB-</label>
+    <label><input type="radio" name="sangre" value="O-"> O-</label>
+    <label><input type="radio" name="sangre" value="O+"> O+</label>
+
+    <legend>Fecha de donación</legend>
+    <label><input type="checkbox" name="donacion[]" value="S1-2024"> Semestre 1 (2024)</label><br>
+    <label><input type="checkbox" name="donacion[]" value="S2-2024"> Semestre 2 (2024)</label><br>
+    <label><input type="checkbox" name="donacion[]" value="S1-2025"> Semestre 1 (2025)</label><br>
+    <label><input type="checkbox" name="donacion[]" value="S2-2025"> Semestre 2 (2025)</label><br>
+    <label><input type="checkbox" name="donacion[]" value="S1-2026"> Semestre 1 (2026)</label><br>
+    <label><input type="checkbox" name="donacion[]" value="S2-2026"> Semestre 2 (2026)</label><br>
+
+    <label for="fotoide">Vincule foto de identidad</label>
+    <input type="file" id="fotoide" name="fotoide" accept="image/*">
+
+    <label for="mensaje">Comentario:</label><br>
+    <textarea id="mensaje" name="mensaje" rows="5" cols="40"></textarea>
+
+    <br><br>
+
+    <button class="botones" type="submit" id="btnGuardar"    >Guardar</button>
+    <button class="botones" type="button" id="consulta" >Consultar</button><br>
+    <button class="botones" type="button" id="actualizar">Actualizar</button><br>
+    <button class="botones" type="reset"  id="eliminar"    >Eliminar</button><br>
+    <button class="botones" type="reset" id="nuevoregistro" >Nuevo registro</button>
+
+
+
+
+
+
+
+</form>
+
+
+</div>
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11">
+    
+</script>
+
+<script>
+document.getElementById("form").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    Swal.fire({
+        title: "¿Guardar datos?",
+        text: "Confirma para enviar la información",
+        icon: "warning",
+        showCancelButton: true,
+        confirmButtonText: "Sí, enviar",
+        cancelButtonText: "Cancelar",
+        customClass: {
+            confirmButton: "BTN-SI",
+            cancelButton: "BTN-NO"
+        },
+    }).then((result) => {
+        if (result.isConfirmed) {
+            
+            this.submit();
+        }
+    });
+});
+
+
+
+
+
+document.getElementById("eliminar").addEventListener("click", function(e) {
+    e.preventDefault(); 
+
+    Swal.fire({
+        title: "¿Eliminar registro?",
+        text: "Confirma para eliminar el registro",
+        icon: "warning",
+        showCancelButton: true,
+        confirmButtonText: "Sí, eliminar",
+        cancelButtonText: "Cancelar",
+        customClass: {
+            confirmButton: "BTN-SI",
+            cancelButton: "BTN-NO"
+        },
+    }).then(r => {
+
+        if (!r.isConfirmed) return;
+
+        Swal.fire({
+            title: "Eliminando...",
+            didOpen: () => Swal.showLoading(),
+            allowOutsideClick: false
+        });
+
+        setTimeout(() => {
+            document.getElementById("form").reset();
+
+            Swal.fire(
+                "Listo",
+                "El registro ha sido eliminado",
+                "success"
+            );
+        }, 2500);
+
+    });
+});
+
+
+
+document.getElementById("consulta").addEventListener("click", function(e) {
+    e.preventDefault();
+
+    Swal.fire({
+        title: "¿Desea hacer una consulta?",
+        text: "Confirma para hacer una consulta",
+        icon: "question",
+        showCancelButton: true,
+        confirmButtonText: "Sí, deseo consultar",
+        cancelButtonText: "Cancelar",
+        customClass: {
+            confirmButton: "BTN-SI",
+            cancelButton: "BTN-NO"
+        }
+    }).then((r) => {
+
+        if (!r.isConfirmed) return;
+
+  
+        Swal.fire({
+            title: "Haciendo consulta...",
+            text: "Espere un momento",
+            allowOutsideClick: false,
+            didOpen: () => {
+                Swal.showLoading();
+            }
+        });
+
+    
+        setTimeout(() => {
+ Swal.fire(
+                "Listo",
+                "Consulta realizada correctamente",
+                "success"
+            );
+
+
+            window.open(
+                "http://localhost/phpmyadmin/index.php?route=/sql&db=hospital_gabriela&table=donantes&pos=0",
+                "_blank"
+            );
+
+         
+           
+        }, 2500);
+
+    });
+});
+
+
+
+document.getElementById("actualizar").addEventListener("click", function(e) {
+    e.preventDefault(); 
+
+    Swal.fire({
+        title: "¿Actualizar registro?",
+        text: "Confirma para actualizar el registro",
+        icon: "warning",
+        showCancelButton: true,
+        confirmButtonText: "Sí, actualizar",
+        cancelButtonText: "Cancelar",
+        customClass: {
+            confirmButton: "BTN-SI",
+            cancelButton: "BTN-NO"
+        }
+    }).then(r => {
+
+        if (!r.isConfirmed) return;
+
+        Swal.fire({
+            title: "Actualizando...",
+            text: "Espere un momento",
+            allowOutsideClick: false,
+            didOpen: () => {
+                Swal.showLoading();
+            }
+        });
+
+
+        
+        setTimeout(() => {
+            document.getElementById("form").reset();
+
+     Swal.fire({
+    title: "Listo",
+    text: "El registro del hospital Gabriela se ha actualizado",
+    icon: "success"
+});
+
+        }, 2500);
+
+    });
+});
+
+document.getElementById("nuevoregistro").addEventListener("click", function(e) {
+    e.preventDefault();         
+
+    Swal.fire({
+        title: "¿Desea hacer un nuevo registro?",
+        text: "Confirmar para hacer un nuevo registro",
+        icon: "question",
+        showCancelButton: true,
+        confirmButtonText: "Sí, hacer nuevo registro",
+        cancelButtonText: "Cancelar",
+        customClass: {
+            confirmButton: "BTN-SI",
+            cancelButton: "BTN-NO"
+        }
+    }).then(r => {
+
+        if (!r.isConfirmed) return;
+
+        Swal.fire({
+            title: "Haciendo un nuevo registro...",
+            text: "Espere un momento",
+            allowOutsideClick: false,
+            didOpen: () => {
+                Swal.showLoading();
+            }
+        });
+
+        setTimeout(() => {
+            document.getElementById("form").reset();
+            Swal.fire({
+                title: "Listo",
+                text: "El registro del hospital Gabriela se ha actualizado",
+                icon: "success"
+            });
+        }, 2500);
+
+    });
+
+});
+
+
+
+</script>
+</body>
+</html>

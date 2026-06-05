@@ -1,0 +1,279 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+.circle{
+    position: absolute;
+    bottom: 30px;
+    width: 20px;
+    aspect-ratio: 1/1;
+    background: rgb(37, 197, 208);
+    box-shadow: 
+        0 0 10px  rgb(37, 197, 208),
+        0 0 20px rgb(244, 239, 239),
+        0 0 40px  rgb(37, 197, 208),
+        0 0 50px  rgb(37, 197, 208);
+    border-radius: 50%;
+    animation: anime 5s linear infinite;
+}
+
+@keyframes anime {
+    0% { transform: translateY(0); }
+    100% { transform: translateY(-100vh); }
+}
+
+@keyframes aparecer {
+    0%{
+        opacity: 0;
+        transform: translateY(25px);
+    }
+    100%{
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.circle:before{
+    content: "";
+    position: absolute;
+    bottom: 100%;
+    left: 25%;
+    width: 50%;
+    height: 100vh;
+    opacity: 0.5;
+    background: linear-gradient(rgb(255, 255, 255), transparent);
+}
+
+body {
+  position: relative;
+  z-index: 10;
+  min-height: 100vh; 
+  background: rgb(44, 186, 186);
+  overflow: auto;
+  animation: aparecer 1s ease;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding-top: 40px;
+  animation: aparecer 1s ease;
+}
+
+
+.caja {
+    position: relative;
+    z-index: 10;
+    width: 800px;            
+    margin: 80px auto; 
+    margin-bottom: 70px;
+    padding: 30px;             
+    border-radius: 20px;      
+    box-shadow: 0 0 40px rgb(219, 227, 227); 
+    text-align: center;
+}
+
+h1, h2, h3{
+    color: white;
+    text-shadow: 0 0 10px white;
+}
+
+h3{
+    font-size: 30px;
+}
+
+
+textarea{
+  text-align: center;
+  padding: 5px;
+    height: 30px;
+    width: 200px;
+    border-radius: 12px;
+}
+
+
+label{
+    display: block;
+    margin-top: 20px;
+    margin-bottom: 20px;
+    color: white;
+    text-shadow: 0 0 10px white;
+    font-weight: 800;
+    font-size: 30px;
+}
+
+
+
+input:not(#fotoide){
+    text-align: center;
+    height: 50px;
+    width: 280px;
+    background: transparent;
+    backdrop-filter: blur(4px);
+    border-radius: 20px 6px;
+}
+
+input::placeholder{
+    color: white;
+    text-shadow: 0 0 10px rgb(255, 255, 255);
+    font-size: 15px;
+}
+
+
+#ide:hover,
+#nombre:hover,
+#edad:hover,
+#fecha:hover,
+#email:hover{
+    transition: transform 0.3s,box-shadow 0.3s;
+    transform: translateY(-6px) scale(1.02);
+    box-shadow: 0 0 20px white;
+}
+
+
+
+label[for="fotoide"]{
+    margin-top: 70px; 
+   
+}
+
+
+#fotoide{
+    padding-left:20px;
+    padding-top: 16px;
+    width: 360px;
+    height: 60px;
+    border: solid 2px black;
+    cursor: pointer;
+    border-radius: 20px 6px;
+
+    margin-bottom: 30px;
+}
+
+#fotoide:hover{
+    transition: transform 0.3s,box-shadow 0.3s;
+    transform: translateY(-6px) scale(1.02);
+    box-shadow: 0 0 20px white;
+}
+
+
+select{
+    text-align: center;
+    height: 50px;
+    width: 280px;
+    border-radius: 20px 6px;
+    background: transparent;
+    margin-bottom: 10px;
+    border: solid 2px rgb(0, 0, 0);
+    color: white;
+}
+
+option{
+    color: black;
+}
+
+select:hover{
+   
+    box-shadow: 0 0 20px white;
+}
+
+
+
+legend{
+    color: rgb(255, 255, 255);
+    text-shadow: 0 0 10px white;
+    font-weight: 800;
+    font-size: 30px;
+    margin-top: 40px;
+    margin-bottom: 20px;
+}
+
+
+.Procedencia{
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+    gap: 20px;
+    justify-items: center;
+}
+
+.Procedencia label{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    font-size: 22px;
+    color: white;
+    text-shadow: 0 0 10px white, 0 0 20px white;
+    font-weight: 700;
+    cursor: pointer;
+    gap: 8px;
+    transition: 0.3s;
+}
+
+.Procedencia label:hover{
+    transform: scale(1.05);
+    text-shadow: 0 0 15px white, 0 0 25px white;
+}
+
+.Procedencia input[type="radio"]{
+    width: 22px;
+    height: 22px;
+    cursor: pointer;
+    accent-color: white;
+}
+
+
+.botones{
+    display: inline-block;
+    margin: 10px;
+    padding: 10px 20px;
+    border-radius: 12px;
+    color: rgb(84, 216, 223);
+   backdrop-filter: bulr(20px);
+    font-weight: 700;
+    font-size: 18px;
+    box-shadow: 0 0 15px rgba(255, 255, 255, 0.6);
+    border: none;
+    cursor: pointer;
+    transition: transform 0.3s, box-shadow 0.3s, background-color 0.3s;
+}
+
+.botones:hover{
+      color: rgb(84, 216, 223);
+    transform: translateY(-6px) scale(1.05);
+    box-shadow: 0 0 25px white;
+}
+
+
+
+.BTN-SI{
+   color:rgb(84, 216, 223);
+   background-color:rgb(248, 248, 248);
+    font-weight: 800;
+    box-shadow: 0 0 25px white;
+    border: solid 1px black;
+}
+
+.BTN-NO{
+background:rgb(5, 5, 5) ;
+   color: white;
+border: solid 1px black;
+     font-weight: 800;
+}
+
+
+.BTN-SI:hover{
+     background:rgb(248, 248, 248);
+ color:rgb(84, 216, 223);
+     transition: transform 0.3s,box-shadow 0.3s;
+  transform: translateY(-6px) scale(1.02);
+    box-shadow: 0 0  20px rgb(76, 73, 73);
+}
+
+.BTN-NO:hover{
+     transition: transform 0.3s,box-shadow 0.3s;
+  transform: translateY(-6px) scale(1.02);
+background:rgb(5, 5, 5) ;
+   color: white;
+     box-shadow: 0 0  20px rgb(36, 34, 34);
+}
